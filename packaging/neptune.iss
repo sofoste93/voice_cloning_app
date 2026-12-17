@@ -29,9 +29,15 @@ french.InstallNote=L’installation télécharge les dépendances et peut prendr
 english.InstallNote=Setup downloads dependencies and may take several minutes.
 
 [Files]
-Source: "..\dist\payload\*"; DestDir: "{tmp}\bootstrap"; Flags: dontcopy noencryption recursesubdirs
-Source: "..\dist\payload\*"; DestDir: "{app}\runtime-{#Version}"; Excludes: "*.whl,install_dependencies.py,requirements-windows.txt"; Flags: ignoreversion recursesubdirs
-Source: "..\src\*.py"; DestDir: "{app}\runtime-{#Version}\src"; Excludes: "pptx.py"; Flags: ignoreversion recursesubdirs
+Source: "{#Payload}\*"; DestDir: "{tmp}\bootstrap"; Flags: dontcopy noencryption recursesubdirs
+Source: "{#Payload}\*"; DestDir: "{app}\runtime-{#Version}"; Excludes: "*.whl,install_dependencies.py,requirements-windows.txt"; Flags: ignoreversion recursesubdirs
+Source: "..\src\__init__.py"; DestDir: "{app}\runtime-{#Version}\src"; Flags: ignoreversion
+Source: "..\src\main.py"; DestDir: "{app}\runtime-{#Version}\src"; Flags: ignoreversion
+Source: "..\src\tts_engine\tts_model.py"; DestDir: "{app}\runtime-{#Version}\src\tts_engine"; Flags: ignoreversion
+Source: "..\src\ui\main_window.py"; DestDir: "{app}\runtime-{#Version}\src\ui"; Flags: ignoreversion
+Source: "..\src\ui\neptune_banner.py"; DestDir: "{app}\runtime-{#Version}\src\ui"; Flags: ignoreversion
+Source: "..\src\utils\audio_utils.py"; DestDir: "{app}\runtime-{#Version}\src\utils"; Flags: ignoreversion
+Source: "..\LICENCES.md"; DestDir: "{app}\runtime-{#Version}"; Flags: ignoreversion
 Source: "launch.pyw"; DestDir: "{app}\runtime-{#Version}"; Flags: ignoreversion
 
 [Icons]

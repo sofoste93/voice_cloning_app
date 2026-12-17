@@ -1,6 +1,24 @@
 /.venv-neptune/
 __pycache__/
-/src/audio/neptune_*.wav
-/src/audio/neptune_*.mp3
-/src/audio/.*.part*
+/src/audio/
+/audio/
 /dist/
+/venv/
+/.venv/
+.env
+.env.*
+!.env.example
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.safetensors
+*.pth
+*.onnx
+*.pt
+# Local Python virtual environments
+/TTS/
+/install/
+/pip/
+/source/

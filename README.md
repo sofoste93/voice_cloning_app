@@ -4,7 +4,7 @@ Neptune permet d’écouter des enregistrements d’origine et de créer des ext
 
 ## Installer sous Windows
 
-Télécharge [Neptune 1.0.0 pour Windows 64 bits](https://github.com/sofoste93/voice_cloning_app/releases/latest) et lance le fichier Setup.exe. L’installation se fait pour ton compte Windows et télécharge les dépendances lors du premier passage. Prévois une connexion Internet et quelques gigaoctets d’espace libre.
+Télécharge [la dernière version publiée de Neptune pour Windows 64 bits](https://github.com/sofoste93/voice_cloning_app/releases/latest) et lance le fichier Setup.exe. L’installation se fait pour ton compte Windows et télécharge les dépendances lors du premier passage. Prévois une connexion Internet et quelques gigaoctets d’espace libre.
 
 L’application installée enregistre ses nouveaux extraits dans `%LOCALAPPDATA%\Neptune\audio`. La désinstallation conserve ce dossier.
 
@@ -38,3 +38,13 @@ Installe [Inno Setup 6](https://jrsoftware.org/isdl.php), puis lance depuis le d
 ```
 
 La version vient de `src/__init__.py`. Le script crée l’installateur et son empreinte SHA-256 dans `dist`. Les dépendances de l’installateur sont épinglées dans `packaging/requirements-windows.txt`.
+
+## Version 1.0.1
+
+Chaque compilation utilise un nouveau dossier sous dist. Le script contrôle les empreintes de Python embarqué, de la roue pip et des sources de docopt. Les modules de Neptune sont énumérés dans packaging/neptune.iss. Ajouter tout nouveau module nécessaire à cette liste et relancer le contrôle local depuis la racine du dépôt.
+
+```powershell
+.\.venv-neptune\Scripts\python.exe packaging/test_release.py
+```
+
+Git ignore les dossiers audio, les principaux formats audio et modèles, ainsi que les environnements locaux connus. Les fichiers déjà suivis restent dans Git. Avant tout partage, contrôler le résultat de `git ls-files src/audio audio` et le contenu du paquet. Voir [les licences et les conditions des voix](LICENCES.md).
